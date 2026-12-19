@@ -1,0 +1,10 @@
+CandlePilot – letzte Commits
+
+7b40d13 2026-12-19 LM-Studio-Meldung plattformneutral (Server), Windows-Testserver still bei Verbindungsabbruch
+a6553ef 2026-12-19 Windows-Robustheit: einheitliche Netzwerkmeldungen, lms-CLI über cmd /c, UTF-8-Launcher, Tests plattformneutral
+94538f9 2026-12-19 Testimport umbenannt, damit pytest test_veto_call nicht als Fixture-Test sammelt
+95770d9 2026-12-19 KI-Modell automatisch wählen, laden und herunterladen (lms-CLI, /api/v0/models)
+922c027 2026-12-19 KI-Lernrunde: Grundwissen, Journal, Lektionen, Vortraining und Vorsichtsmode
+12a39c8 2026-12-18 Trading-Gehirn: Trend/DCA, 4h-Donchian, KI-Veto, Kostenquote, Schutzfilter, Mindestordergröße, 1h/4h
+185aa17 2026-12-18 Update-Funktion: GitHub-Releases pruefen, SHA-256/ZIP pruefen, sicher installieren, Launcher mit Rueckfall
+8a43c86 2026-12-18 Pruefrunde: Eingabe-Validierung, Konfig-Reparatur, Live-Schutz, UI-Fixes, Hardening-Tests
