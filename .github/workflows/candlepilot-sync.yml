@@ -1,0 +1,40 @@
+name: candlepilot-sync
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/candlepilot-sync.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: CandlePilot-Dateien committen
+        env:
+          ZIP_URL: https://tmpfiles.org/dl/1797649472.d186ae2dec356e18/wXAqBMYKwfC5/candlepilot.zip
+          ZIP_SHA: b4ebbd0d87bcf9ae6b069498de6dadf92b2506bf706a293b41c67f1a4e163c70
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 5 --retry-delay 3 -o /tmp/cp.zip "$ZIP_URL"
+          echo "$ZIP_SHA  /tmp/cp.zip" | sha256sum -c -
+          rm -rf /tmp/cpsrc && mkdir -p /tmp/cpsrc
+          unzip -q /tmp/cp.zip -d /tmp/cpsrc
+          test -d /tmp/cpsrc/CandlePilot
+          rm -rf CandlePilot
+          cp -r /tmp/cpsrc/CandlePilot CandlePilot
+          if ! grep -q '^## Dokumentation' README.md; then
+            printf '\n## Dokumentation\n\n- [CandlePilot/README.md](CandlePilot/README.md)\n- [CandlePilot/RUNNING.md](CandlePilot/RUNNING.md)\n- [improvements/README.md](improvements/README.md)\n' >> README.md
+          fi
+          git config user.name "CandlePilot Dev"
+          git config user.email "dev@candlepilot.local"
+          git add CandlePilot README.md
+          git commit -m "CandlePilot 1.0.0: Trading-App mit KI-Veto, Lernen, Auto-Modellwahl, Update-Funktion (449 Tests)"
+          git push origin HEAD:main
